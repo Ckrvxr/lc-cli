@@ -120,6 +120,12 @@ func TestCommandsRejectExtraArguments(t *testing.T) {
 	}
 }
 
+func TestDefaultVersion(t *testing.T) {
+	if version != "v0.1.0" {
+		t.Fatalf("version = %q, want v0.1.0", version)
+	}
+}
+
 func TestVersionCommand(t *testing.T) {
 	oldVersion := version
 	version = "test-version"

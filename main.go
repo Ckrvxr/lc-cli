@@ -36,7 +36,7 @@ const (
 )
 
 // version can be set at build time with -ldflags '-X main.version=...'.
-var version = "dev"
+var version = "v0.1.0"
 
 func main() {
 	os.Exit(run(os.Args[1:]))
