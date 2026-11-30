@@ -7,14 +7,14 @@
 需要 Go 1.27.4 或更新版本。在项目目录中构建并运行：
 
 ```sh
-make build
+go build -o lc-cli .
 ./lc-cli login
 ./lc-cli search AO3400
 ```
 
 `login` 会在终端显示二维码。使用微信扫码；如果手机出现提示，按提示完成操作。会话失效时重新登录，也可以用 `./lc-cli doctor` 检查会话和搜索接口。
 
-不使用 `make` 时，也可以运行 `go build -o lc-cli .`。项目目录中的 `lc-cli` 是本机构建的可执行文件；`dist/` 中已有的文件不会随本地构建自动更新。
+项目目录中的 `lc-cli` 是本机构建的可执行文件；`dist/` 中已有的文件不会随本地构建自动更新。
 
 ## 搜索
 
@@ -88,7 +88,7 @@ items:
 ./lc-cli logout       # 删除本地会话
 ./lc-cli version      # 显示版本
 ./lc-cli help         # 查看完整命令说明
-make test             # 运行测试
+go test ./...         # 运行测试
 ```
 
 会话保存在系统用户配置目录的 `lc-cli/cookie.txt`；macOS 上通常为 `~/Library/Application Support/lc-cli/cookie.txt`。`logout` 删除该文件。商城接口和登录流程可能随站方更新而变化。
