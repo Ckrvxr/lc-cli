@@ -2,19 +2,45 @@
 
 在终端搜索立创商城元器件。一次查询即可获取型号、封装、关键参数、阶梯价格、库存和 SMT 库别，结果以 YAML 输出，适合交给脚本或 AI 助手进一步筛选。
 
-## 快速开始
+## 安装
 
-需要 Go 1.27.4 或更新版本。在项目目录中构建并运行：
+### Homebrew（macOS / Linux）
+
+```sh
+brew install Ckrvxr/tap/lc-cli
+```
+
+### Scoop（Windows x64）
+
+```powershell
+scoop bucket add ckrvxr https://github.com/Ckrvxr/scoop-bucket.git
+scoop install ckrvxr/lc-cli
+```
+
+也可以从 [GitHub Releases](https://github.com/Ckrvxr/lc-cli/releases) 下载适合当前系统的可执行文件。
+
+### 从源码构建
+
+需要 Go 1.27.4 或更新版本。在项目目录中运行：
 
 ```sh
 go build -o lc-cli .
-./lc-cli login
-./lc-cli search AO3400
 ```
+
+## 快速开始
+
+安装后运行：
+
+```sh
+lc-cli login
+lc-cli search AO3400
+```
+
+从源码构建时，使用 `./lc-cli` 运行上述命令。
 
 `login` 会在终端显示二维码。使用微信扫码；如果手机出现提示，按提示完成操作。会话失效时重新登录，也可以用 `./lc-cli doctor` 检查会话和搜索接口。
 
-项目目录中的 `lc-cli` 是本机构建的可执行文件；`dist/` 中已有的文件不会随本地构建自动更新。
+下方示例使用源码构建后的 `./lc-cli`；使用包管理器安装时可直接运行 `lc-cli`。
 
 ## 搜索
 
@@ -94,3 +120,7 @@ go test ./...         # 运行测试
 会话保存在系统用户配置目录的 `lc-cli/cookie.txt`；macOS 上通常为 `~/Library/Application Support/lc-cli/cookie.txt`。`logout` 删除该文件。商城接口和登录流程可能随站方更新而变化。
 
 更多实现细节与接口实测见 [输入输出设计](docs/io-design.md)和[接口记录](docs/lcsc-api-notes.md)。
+
+## 许可证
+
+本项目采用 [Apache License 2.0](LICENSE)。
