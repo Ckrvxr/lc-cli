@@ -1,0 +1,5 @@
+.DS_Store
+/lc-cli
+/dist/
+/datasheets/
+/qrpreview
